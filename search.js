@@ -1,9 +1,16 @@
 /* Marline Glow – search suggestions */
 (function(){
+// Best Sellers nav link (all pages)
+(function(){if(document.querySelector('a[href="best-sellers.html"]'))return;const on=location.pathname.endsWith('best-sellers.html');
+const mk=()=>{const a=document.createElement('a');a.href='best-sellers.html';a.textContent='⭐ Best Sellers';if(on)a.className='on';return a};
+document.querySelectorAll('.catnav').forEach(n=>{const f=n.querySelector('a');f?f.after(mk()):n.appendChild(mk())});
+document.querySelectorAll('.mo').forEach(n=>{const f=n.querySelector('a');if(f)f.before(mk())});
+document.querySelectorAll('footer h4').forEach(h=>{if(h.textContent.trim()==='Shop'){const f=h.parentElement.querySelector('a');if(f)f.before(mk())}});
+})();
 const f=document.querySelector('.sform');if(!f||typeof PRODUCTS==='undefined')return;
 const inp=f.querySelector('input'),box=document.createElement('div');box.className='sg';f.appendChild(box);inp.setAttribute('autocomplete','off');
 const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%+ ]+/g,' ').replace(/\s+/g,' ').trim();
-const EM={'Skincare':'✨','Hair Care':'💆‍♀️','Body Care':'🧴','Organic':'🌿','Fragrance':'🌹','Wellness':'🍃'},SL={'Skincare':'skincare','Hair Care':'hair-care','Body Care':'body-care','Organic':'organic','Fragrance':'fragrance','Wellness':'wellness'};
+const EM={'Best Sellers':'⭐','Skincare':'✨','Hair Care':'💆‍♀️','Body Care':'🧴','Organic':'🌿','Fragrance':'🌹','Wellness':'🍃'},SL={'Best Sellers':'best-sellers','Skincare':'skincare','Hair Care':'hair-care','Body Care':'body-care','Organic':'organic','Fragrance':'fragrance','Wellness':'wellness'};
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const D=PRODUCTS.map(p=>({p,t:nz(p.b+' '+p.n+' '+p.v.map(v=>v[0]).join(' ')+' '+p.c)}));
 const W=[...new Set(D.flatMap(d=>d.t.split(' ')).filter(w=>w.length>2))];

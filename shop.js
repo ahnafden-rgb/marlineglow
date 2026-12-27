@@ -8,7 +8,7 @@ const minp=p=>Math.min(...p.v.map(v=>v[1]||1e9));
 const HEART='<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 function card(p){const m=p.v.length>1,one=p.v[0][0],im=p.v[0][2]||p.img,nm=p.b+' '+p.n;
  return `<article class="pc" data-i="${p.i}"><button class="wh${MG.wish.has(p.s)?' on':''}" data-s="${p.s}" aria-label="Save to wishlist">${HEART}</button><a class="pi" href="p-${p.s}.html" aria-label="${esc(nm)}">${im?`<img src="${im}" alt="${esc(nm)}" loading="lazy">`:(EM[p.c]||'✨')}${p.bs?'<span class="bd">Best Seller</span>':''}</a><div class="pb"><div class="pbr">${esc(p.b)}</div><h3><a href="p-${p.s}.html">${esc(p.n)}</a></h3>${m?`<select class="sz" aria-label="Choose option">${p.v.map((v,k)=>`<option value="${k}">${esc(v[0])}</option>`).join('')}</select>`:(one&&p.n.indexOf(one)<0?`<div class="sz1">${esc(one)}</div>`:'')}<div class="pf"><span class="pp${p.v[0][1]?'':' ask'}">${money(p.v[0][1])}</span><button class="add">Add to cart</button></div></div></article>`}
-function list(){const tk=q.split(' ').filter(Boolean);let r=L.filter(p=>(cat==='All'||p.c===cat)&&(!brand||p.b===brand)&&tk.every(w=>p.t.includes(w)));
+function list(){const tk=q.split(' ').filter(Boolean);let r=L.filter(p=>(P.best?!!p.bs:(cat==='All'||p.c===cat))&&(!brand||p.b===brand)&&tk.every(w=>p.t.includes(w)));
  if(sort)r.sort((a,b)=>sort==='lo'?minp(a)-minp(b):minp(b)-minp(a));return r}
 function render(){
  if(P.featured){const out=[],cs=Object.keys(EM);for(let k=0;out.length<8&&k<4;k++)cs.forEach(c=>{const x=L.filter(p=>p.c===c&&p.v[0][1]);if(x[k]&&out.length<8)out.push(x[k])});g.innerHTML=out.map(card).join('');return}
@@ -18,7 +18,7 @@ function render(){
  $('more').style.display=r.length>sh?'':'none';
  const ch=$('chips');
  if(!P.cat){ch.innerHTML=['All',...Object.keys(EM)].map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
- else{const bs=[...new Set(L.filter(p=>p.c===cat).map(p=>p.b))].sort();ch.innerHTML=bs.length>1?`<button class="chip ${brand?'':'on'}" data-b="">All brands</button>`+bs.map(b=>`<button class="chip ${b===brand?'on':''}" data-b="${esc(b)}">${esc(b)}</button>`).join(''):''}
+ else{const bs=[...new Set(L.filter(p=>P.best?p.bs:p.c===cat).map(p=>p.b))].sort();ch.innerHTML=bs.length>1?`<button class="chip ${brand?'':'on'}" data-b="">All brands</button>`+bs.map(b=>`<button class="chip ${b===brand?'on':''}" data-b="${esc(b)}">${esc(b)}</button>`).join(''):''}
 }
 g.addEventListener('change',e=>{if(!e.target.classList.contains('sz'))return;const c=e.target.closest('.pc'),p=L[+c.dataset.i],v=p.v[+e.target.value],pp=c.querySelector('.pp'),im=c.querySelector('.pi img');pp.textContent=money(v[1]);pp.classList.toggle('ask',!v[1]);if(v[2]&&im)im.src=v[2]});
 g.addEventListener('click',e=>{const h=e.target.closest('.wh');if(h){MG.wish.toggle(h.dataset.s);h.classList.toggle('on');if(P.wish)render();return}
