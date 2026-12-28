@@ -220,3 +220,11 @@ footer.f{padding:32px 5% 20px}
 .brands-sec .more{margin-top:34px}
 .brands-all{padding:14px 34px;font-size:13px;letter-spacing:2px}
 }
+
+/* banner mobile full-show 2026-12-28: kata porbe na */
+@media(max-width:700px){
+.hs{height:auto;aspect-ratio:1600/608}
+.hs-s img{object-fit:contain;object-position:center;background:#0d3d44}
+.hs-o{display:none}
+.hs-d{bottom:6px}
+}
