@@ -138,3 +138,12 @@ a.pi{text-decoration:none;color:inherit}.pi img{width:100%;height:100%;object-fi
 .pb .sz,.pb .sz1{height:34px;min-height:34px;display:flex;align-items:center}
 .pb h3{min-height:57px}
 .pb{min-height:195px}
+
+.old{color:#9aa3a5;font-weight:500;text-decoration:line-through}
+.save{display:inline-block;background:#c0392b;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;vertical-align:middle;white-space:nowrap}
+.pp.big .save{font-size:13px;padding:4px 12px}
+.pf .pp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+.bd.combo{background:#c0392b;color:#fff;font-weight:700}
+.pdi{position:relative}
+.pdi .bd.combo{top:14px;left:14px;z-index:2;font-size:13px;padding:5px 14px}
