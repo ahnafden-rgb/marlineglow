@@ -200,3 +200,23 @@ footer.f{padding:32px 5% 20px}
 .wa-f{bottom:14px;right:14px;padding:10px 14px}
 .hs-d{bottom:9px}
 }
+
+/* Shop by Brands 2026-12-28 — matched to reference layout Saleh sent */
+.brands-sec{background:#f4f4f6;max-width:none;padding:52px 5% 46px}
+.brands-t{text-align:center;color:#2b2b2b;font-size:32px;font-weight:600;letter-spacing:0;margin-bottom:38px}
+.brands-sub{display:none}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;max-width:1240px;margin:0 auto}
+.btile{background:#fff;aspect-ratio:1/.82;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border:none;border-radius:0;color:#222;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.blogo-img{width:90%;height:auto;max-width:90%;max-height:88%;object-fit:contain;display:block;margin:auto}
+.brands-sec .more{text-align:center;margin-top:38px}
+.brands-all{background:#e14b63;color:#fff;border-radius:999px;padding:15px 46px;letter-spacing:2.5px;text-transform:uppercase;font-size:14px;font-weight:500}
+@media(max-width:700px){
+.brands-sec{padding:42px 20px 38px}
+.brands-t{font-size:28px;margin-bottom:34px}
+.bgrid{grid-template-columns:repeat(3,1fr);gap:18px 16px}
+.btile{padding:8px 4px}
+.blogo-img{width:90%;max-width:90%}
+.brands-sec .more{margin-top:34px}
+.brands-all{padding:14px 34px;font-size:13px;letter-spacing:2px}
+}
